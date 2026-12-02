@@ -227,6 +227,9 @@ mod native {
     pub const CEF_LIB: &str = "Chromium Embedded Framework";
     #[cfg(target_os = "windows")]
     pub const CEF_LIB: &str = "libcef.dll";
+    /// Phones ship no CEF; nothing is a file with this name, so `find` answers `None`.
+    #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
+    pub const CEF_LIB: &str = "";
 
     /// Where the `cef-libs` package puts the distribution on FHS systems.
     pub const CEF_FHS_DIR: &str = "/usr/lib/cef";
